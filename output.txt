@@ -1,263 +1,264 @@
-Loaded 161 valid pages (from 161 total)
-Creating fixed DB with 1071 chunks
-Creating overlap DB with 1841 chunks
-Creating semantic DB with 401 chunks
+Loaded 161 valid pages from PDF.
+Created 960 chunks (size=500, overlap=100)
+Creating Chroma vector DB: aws_rag with 960 chunks...
 
-############################################################
+######################################################################
 QUERY: What are the main AWS services mentioned in the document and their key features?
-############################################################
+######################################################################
 
-==================================================
-STRATEGY: Fixed (400 chars, 0 overlap)
-==================================================
+=== BASELINE: Simple Vector Search (No Hybrid, No Rerank) ===
 
---- Retrieved 3 Chunks ---
+============================================================
+STRATEGY: Baseline - Pure Vector Search
+============================================================
+Retrieved 6 chunks (before reranking)
 
-[Chunk 1] management tools, and more. All this is available without up-front cost, and you pay for only what 
-you use. These services help organizations move faster, lower IT costs, and scale. AWS is trusted by 
-the largest enterprises and the hottest start-ups to power a wide variety of workloads, including 
-web and mobile applications, game development, data processing and warehousing, storage,...
+--- Top 6 Retrieved Chunks ---
 
-[Chunk 2] Overview of Amazon Web Services AWS Whitepaper
-Services and tools
-• AWS Application Discovery Service
-• AWS Application Migration Service
-• AWS Database Migration Service
-• AWS Mainframe Modernization Service
-• AWS Migration Hub
-• AWS Snow Family
-• AWS DataSync
-• AWS Transfer Family
-AWS Application Discovery Service...
+[Chunk 1 | Score: N/A] Page 17
 
-[Chunk 3] budget, and other alerts for applications running in your AWS accounts.
-AWS Service Catalog
-AWS Service Catalog allows organizations to create and manage catalogs of IT services that are 
-approved for use on AWS. These IT services can include everything from virtual machine images, 
-servers, software, and databases to complete multi-tier application architectures. Service Catalog...
-
---- LLM Response ---
-Based **strictly on the provided text**, here are the main AWS services mentioned and their key features as described in the document:
-
-1.  **AWS Application Discovery Service**
-    *   *Key Feature:* Provides **budget, cost tracking, and other alerts for applications running in your AWS accounts**. (Implied to help identify application costs and performance).
-
-2.  **AWS Application Migration Service**
-    *   *Key Feature:* Not explicitly detailed in the provided text beyond its listing as a service in the "Services and tools" section.
-
-3.  **AWS Database Migration Service**
-    *   *Key Feature:* Not explicitly detailed in the provided text beyond its listing as a service in the "Services and tools" section.
-
-4.  **AWS Mainframe Modernization Service**
-    *   *Key Feature:* Not explicitly detailed in the provided text beyond its listing as a service in the "Services and tools" section.
-
-5.  **AWS Migration Hub**
-    *   *Key Feature:* Not explicitly detailed in the provided text beyond its listing as a service in the "Services and tools" section.
-
-6.  **AWS Snow Family**
-    *   *Key Feature:* Not explicitly detailed in the provided text beyond its listing as a service in the "Services and tools" section.
-
-7.  **AWS DataSync**
-    *   *Key Feature:* Not explicitly detailed in the provided text beyond its listing as a service in the "Services and tools" section.
-
-8.  **AWS Transfer Family**
-    *   *Key Feature:* Not explicitly detailed in the provided text beyond its listing as a service in the "Services and tools" section.
-
-9.  **AWS Service Catalog**
-    *   *Key Feature:* Allows organizations to **create and manage catalogs of IT services that are approved for use on AWS**. These IT services include virtual machine images, servers, software, databases, and complete multi-tier application architectures.
-
-**Important Notes:**
-
-*   The "Services and tools" section only lists the names of the services; it **does not provide detailed descriptions** for most of them (e.g., Application Migration, Database Migration, Snow Family, etc.). The only service with a *partial* description is **AWS Application Discovery Service** (budget, cost tracking, alerts).
-*   **AWS Service Catalog** is the *only* service where the key feature is **explicitly and fully described** in the provided text.
-*   The context paragraph states that the services are available **without up-front cost**, **pay only for what you use**, **help organizations move faster, lower IT costs, and scale**, and are **trusted by large enterprises and startups** for workloads like web/mobile apps, game dev, data processing, warehousing, and storage. *However, this is general context about AWS services as a whole and is not specific to any individual service listed in the "Services and tools" section.* The specific services mentioned are the ones listed in that section (8 services), plus Service Catalog. The context does not attribute the general benefits to any specific service name within the list.
-
-==================================================
-STRATEGY: Overlapping (400 chars, 200 overlap)
-==================================================
-
---- Retrieved 3 Chunks ---
-
-[Chunk 1] you use. These services help organizations move faster, lower IT costs, and scale. AWS is trusted by 
-the largest enterprises and the hottest start-ups to power a wide variety of workloads, including 
-web and mobile applications, game development, data processing and warehousing, storage, 
-archive, and many others.
-144...
-
-[Chunk 2] category to explore its services.
-To access the services, you can use the AWS Management Console, the AWS Command Line 
-Interface (AWS CLI), or Software Development Kits (SDKs).
-Topics
-• Accessing AWS services
-• Analytics
-• Application integration
-• Blockchain
-• Business applications
-• Cloud Financial Management
-• Compute
-• Customer enablement
-• Containers
-• Databases
-• Developer tools...
-
-[Chunk 3] Overview of Amazon Web Services AWS Whitepaper
-Services and tools
-• AWS Application Discovery Service
-• AWS Application Migration Service
-• AWS Database Migration Service
-• AWS Mainframe Modernization Service
-• AWS Migration Hub
-• AWS Snow Family
-• AWS DataSync
-• AWS Transfer Family
-AWS Application Discovery Service...
-
---- LLM Response ---
-Based solely on the provided document excerpt, **there are no specific "key features" described for any individual AWS service**. The document functions as a **catalog or reference list** of services and categories, not a detailed feature description. However, I can extract the **main services explicitly listed** and their **implied purposes** from the context:
-
----
-
-### **Main AWS Services Explicitly Mentioned & Their Key Purposes**  
-*(Based strictly on the "Services and tools" section)*  
-
-| **Service**                          | **Key Purpose/Feature**                                                                 |
-|---------------------------------------|----------------------------------------------------------------------------------------|
-| **AWS Application Discovery Service** | Discover, analyze, and assess existing applications (e.g., for migration planning).    |
-| **AWS Application Migration Service** | Migrate applications to AWS (e.g., for hybrid cloud or multi-cloud deployment).       |
-| **AWS Database Migration Service**   | Migrate databases to AWS (e.g., SQL, NoSQL, or cloud-native databases).               |
-| **AWS Mainframe Modernization Service** | Modernize legacy mainframe systems (e.g., via APIs, containerization, or cloud).     |
-| **AWS Migration Hub**                | Centralize migration projects (e.g., track progress, manage workflows, and report).  |
-| **AWS Snow Family**                  | Physical data transfer (e.g., AWS Snowball for large-scale data transfers).           |
-| **AWS DataSync**                     | Data transfer between on-premises and AWS (e.g., point-to-point, incremental sync). |
-| **AWS Transfer Family**              | File transfer services (e.g., SFTP, FTP, FTPS for secure file sharing).              |
-
----
-
-### **Critical Context from the Document**  
-1. **No "Key Features" Described**  
-   - The document **does not provide technical features, benefits, or use cases** for these services (e.g., "AWS DataSync is 10x faster than traditional tools").  
-   - It only lists services as **tools or capabilities** (e.g., "AWS Transfer Family: File transfer services").  
-
-2. **Broader Categories (Not Specific Services)**  
-   The "Topics" section lists service *categories* (e.g., **Analytics**, **Compute**, **Databases**), but **does not name specific services** within them. Examples:  
-   - *Compute*: Includes EC2, Lambda, etc. (not listed in the excerpt).  
-   - *Databases*: Includes RDS, DynamoDB (not listed).  
-
-3. **How to Access Services**  
-   - **AWS Management Console** (web interface).  
-   - **AWS CLI** (command-line).  
-   - **SDKs** (developer tools).  
-
----
-
-### **Why This Matters**  
-- The excerpt is a **high-level reference** (e.g., a catalog, whitepaper, or documentation).  
-- **AWS services themselves are defined elsewhere** (e.g., in AWS’s official documentation) – this excerpt merely **cites them as tools**.  
-- The phrase *"move faster, lower IT costs, and scale"* from the intro applies broadly to AWS but is **not tied to specific services** in this document.  
-
-> ✅ **Summary**: The document lists **10 key services** (e.g., *Application Discovery, DataSync*) and **service categories** (e.g., *Compute, Databases*), but **does not describe their features**. For detailed features, consult AWS’s [official service documentation](https://aws.amazon.com/services/).
-
-==================================================
-STRATEGY: Semantic (1200 chars, 100 overlap)
-==================================================
-
---- Retrieved 3 Chunks ---
-
-[Chunk 1] Overview of Amazon Web Services AWS Whitepaper
+[Chunk 1 | Score: N/A] Page 17
+Overview of Amazon Web Services AWS Whitepaper
 AWS services by category
 AWS consists of many cloud services that you can use in combinations tailored to your business 
 or organizational needs. This section introduces the major AWS services by category. Choose a 
 category to explore its services.
-To access the services, you can use the AWS Management Console, the AWS Command Line 
-Interface (AWS CLI), or Software Development Kits (SDKs).
-Topics
-• Accessing AWS services
-• Analytics
-• Application integration
-• Blockchain
-• Business applications
-• Cloud Financial Management
-• Compute
-• Customer enablement
-• Containers
-• Databases
-• Developer tools
-• End user computing
-• Frontend web and mobile services
-• Game tech
-• Internet of Things (IoT)
-• Machine Learning (ML) and Artiﬁcial Intelligence (AI)
-• Management and governance
-• Media
-• Migration and transfer
-• Networking and content delivery
-• Quantum technologies
-• Satellite
-8...
+To access the services, you can use the AWS Managemen...
 
-[Chunk 2] Overview of Amazon Web Services AWS Whitepaper
+[Chunk 2 | Score: N/A] Page 153
+
+[Chunk 2 | Score: N/A] Page 153
+management tools, and more. All this is available without up-front cost, and you pay for only what 
+you use. These services help organizations move faster, lower IT costs, and scale. AWS is trusted by 
+the largest enterprises and the hottest start-ups to power a wide variety of workloads, including 
+web and mobile applications, game development, da...
+
+[Chunk 3 | Score: N/A] Page 123
+
+[Chunk 3 | Score: N/A] Page 123
+Overview of Amazon Web Services AWS Whitepaper
+Modern applications are typically composed of multiple services that are accessible over an API 
+and perform a speciﬁc function. Each service interacts with a variety of other resources such as 
+databases, queues, object stores, and customer-deﬁned microservices, and they also need to 
+be able to ﬁnd t...
+
+[Chunk 4 | Score: N/A] Page 51
+
+[Chunk 4 | Score: N/A] Page 51
+automates common activities such as change requests, monitoring, patch management, 
+security, and backup services, and provides full lifecycle services to provision, run, and support 
+your infrastructure. Our rigor and controls help to enforce your corporate and security 
+infrastructure policies, and enables you to develop solutions and application...
+
+[Chunk 5 | Score: N/A] Page 107
+
+[Chunk 5 | Score: N/A] Page 107
+AWS Service Catalog allows organizations to create and manage catalogs of IT services that are 
+approved for use on AWS. These IT services can include everything from virtual machine images, 
+servers, software, and databases to complete multi-tier application architectures. Service Catalog 
+allows you to centrally manage commonly deployed IT servic...
+
+[Chunk 6 | Score: N/A] Page 115
+
+[Chunk 6 | Score: N/A] Page 115
+Overview of Amazon Web Services AWS Whitepaper
+Services and tools
+• AWS Application Discovery Service
+• AWS Application Migration Service
+• AWS Database Migration Service
+• AWS Mainframe Modernization Service
+• AWS Migration Hub
+• AWS Snow Family
+• AWS DataSync
+• AWS Transfer Family
+AWS Application Discovery Service
+AWS Application Discovery Servic...
+
+
+--- LLM Response ---
+Based **strictly on the provided context**, here are the main AWS services mentioned and their key features, as described in the document:
+
+### 1. **AWS Service Catalog**  
+   - **Key Feature**: Allows organizations to create and manage catalogs of approved IT services (e.g., virtual machine images, servers, software, databases, multi-tier applications).  
+   - **Purpose**: Enables centralized management of commonly deployed IT services, supports consistent governance, meets compliance requirements, and allows users to quickly deploy approved services.  
+
+### 2. **AWS Application Discovery Service**  
+   - **Key Feature**: Helps enterprise customers plan migration projects by gathering information about on-premises data centers.  
+   - **Purpose**: Assists in migration planning for moving workloads to AWS.  
+
+### 3. **AWS Migration Hub**  
+   - **Key Feature**: Part of the "Services and tools" list (explicitly named in the context).  
+   - **Purpose**: Not detailed in the context, but implied as a tool for migration projects (e.g., tracking migration progress).  
+
+### 4. **AWS Snow Family**  
+   - **Key Feature**: Part of the "Services and tools" list (explicitly named in the context).  
+   - **Purpose**: Not detailed in the context, but likely related to secure data transport (e.g., Snowball devices).  
+
+### 5. **AWS DataSync**  
+   - **Key Feature**: Part of the "Services and tools" list (explicitly named in the context).  
+   - **Purpose**: Not detailed in the context, but likely for data transfer between on-premises and AWS.  
+
+### 6. **AWS Transfer Family**  
+   - **Key Feature**: Part of the "Services and tools" list (explicitly named in the context).  
+   - **Purpose**: Not detailed in the context, but likely for secure file transfers (e.g., SFTP).  
+
+### 7. **AWS Managed Services**  
+   - **Key Feature**: Automates common activities (e.g., change requests, monitoring, patch management, security, backup) and provides full lifecycle services for infrastructure.  
+   - **Purpose**: Improves agility, reduces cost, and enforces corporate/security policies while allowing preferred development approaches.  
+
+### 8. **AWS Application Migration Service**  
+   - **Key Feature**: Part of the "Services and tools" list (explicitly named in the context).  
+   - **Purpose**: Not detailed in the context, but implied for migrating applications to AWS.  
+
+### 9. **AWS Database Migration Service**  
+   - **Key Feature**: Part of the "Services and tools" list (explicitly named in the context).  
+   - **Purpose**: Not detailed in the context, but implied for migrating databases.  
+
+### 10. **AWS Mainframe Modernization Service**  
+    - **Key Feature**: Part of the "Services and tools" list (explicitly named in the context).  
+    - **Purpose**: Not detailed in the context, but implied for modernizing mainframe systems.  
+
+---
+
+### Critical Notes from Context:  
+- **No detailed features** are provided for most services (e.g., Snow Family, DataSync, Transfer Family). The context only lists them as part of the "Services and tools" category.  
+- **AWS Service Catalog** is the *only service* with explicit features described (governance, compliance, deployment).  
+- **AWS Managed Services** is described as a broader category (not a specific service) with features like automation and lifecycle management.  
+- **AWS Application Discovery Service** is the *only service* with a clear feature description (migration planning via on-premises data center analysis).  
+
+### Why Other Services Are Not Listed:  
+The context **does not** provide features for services like "AWS Snow Family" or "AWS DataSync" beyond their inclusion in the "Services and tools" list. The document focuses on *categories* (e.g., "Analytics," "Management tools") and *high-level purposes* (e.g., "move faster, lower IT costs, and scale"), but **does not describe specific features** for most services.  
+
+> ✅ **Answer Summary**:  
+> The document explicitly names **AWS Service Catalog**, **AWS Application Discovery Service**, and **AWS Managed Services** with defined features. Other services (e.g., Snow Family, DataSync) are listed but lack feature descriptions. All services are grouped under "Services and tools" or broader categories like "Managed Services." No features are provided for the majority of services beyond their inclusion in the context.
+============================================================
+
+=== IMPROVED: Hybrid + Reranking ===
+
+============================================================
+STRATEGY: Hybrid (BM25 + Vector) + Cross-Encoder Reranking
+============================================================
+Retrieved 12 chunks (before reranking)
+Applying cross-encoder reranking...
+After reranking: 3 chunks
+
+--- Top 3 Retrieved Chunks ---
+
+[Chunk 1 | Score: 2.8108] Page 17
+
+[Chunk 1 | Score: 2.8108408451080322] Page 17
+Overview of Amazon Web Services AWS Whitepaper
+AWS services by category
+AWS consists of many cloud services that you can use in combinations tailored to your business 
+or organizational needs. This section introduces the major AWS services by category. Choose a 
+category to explore its services.
+To access the services, you can use the AWS Managemen...
+
+[Chunk 2 | Score: 2.2397] Page 139
+
+[Chunk 2 | Score: 2.2397100925445557] Page 139
+AWS Key Management Service (AWS KMS) makes it easy for you to create and manage 
+cryptographic keys and control their use across a wide range of AWS services and in your 
+applications. AWS KMS uses hardware security modules (HSM) to protect and validate your AWS 
+KMS keys under the FIPS 140-2 Cryptographic Module Validation Program. AWS KMS is inte...
+
+[Chunk 3 | Score: 2.2109] Page 15
+
+[Chunk 3 | Score: 2.210888624191284] Page 15
+Overview of Amazon Web Services AWS Whitepaper
+Security and compliance
+Security
+Cloud security at AWS is the highest priority. As organizations embrace the scalability and ﬂexibility 
+of the cloud, AWS is helping them evolve security, identity, and compliance into key business 
+enablers. AWS builds security into the core of our cloud infrastructure...
+
+--- LLM Response ---
+Based solely on the provided context, the main AWS services mentioned and their key features are:
+
+1.  **AWS Key Management Service (AWS KMS)**
+    *   **Key Features:**
+        *   Makes it easy to create and manage cryptographic keys.
+        *   Controls the use of keys across AWS services and applications.
+        *   Uses hardware security modules (HSM) to protect and validate keys.
+        *   Keys are protected under the FIPS 140-2 Cryptographic Module Validation Program.
+        *   Integrated with AWS CloudTrail to provide logs of all key usage for regulatory and compliance needs.
+
+2.  **AWS Network Firewall**
+    *   **Key Features:** (The context only states the name as a heading; no specific features are described beyond its mention as a service category. The context does not provide details on its functionality or features.)
+
+**Additional Context (Not Specific Services):**
+*   **AWS Services by Category:** The document states AWS offers many cloud services that can be combined for business needs, accessible via the AWS Management Console, AWS CLI, or SDKs.
+*   **Security & Compliance:** Security is a core priority for AWS. The document mentions "Security and compliance" as a major section, highlighting that AWS builds security into its core infrastructure and offers foundational services to meet security requirements. It also lists "Analytics" as a topic, but no specific services or features are described under this topic in the provided context.
+
+**Important Note:** The context only explicitly names **AWS KMS** and **AWS Network Firewall** as specific services with details. While "Security and compliance" is a major theme, it is a category, not a specific service. The "Analytics" topic is listed but no services are described under it in the provided text. No other specific services are named or described in the given context.
+============================================================
+
+=== METADATA FILTERED EXAMPLE ===
+
+============================================================
+STRATEGY: Hybrid + Rerank + Metadata Filter (Page <= 10)
+============================================================
+Retrieved 6 chunks (before reranking)
+Applying cross-encoder reranking...
+After reranking: 3 chunks
+
+--- Top 3 Retrieved Chunks ---
+
+[Chunk 1 | Score: 2.1907] Page 10
+
+[Chunk 1 | Score: 2.190659999847412] Page 10
+Overview of Amazon Web Services AWS Whitepaper
 Overview of Amazon Web Services
 Publication date: August 27, 2024 (Document history)
 Amazon Web Services oﬀers a broad set of global cloud-based products including compute, 
 storage, databases, analytics, networking, mobile, developer tools, management tools, IoT, 
-security, and enterprise applications: on-demand, available in seconds, with pay-as-you-go pricing. 
-From data warehousing to deployment tools, directories to content delivery, over 200 AWS services 
-are available.
-New services can be provisioned quickly, without the upfront ﬁxed expense. This allows enterprises, 
-start-ups, small and medium-sized businesses, and customers in the public sector to access the 
+security, and enterprise applications...
+
+[Chunk 2 | Score: 1.1883] Page 10
+
+[Chunk 2 | Score: 1.1882537603378296] Page 10
 building blocks they need to respond quickly to changing business requirements. This whitepaper 
 provides you with an overview of the beneﬁts of the AWS Cloud and introduces you to the services 
 that make up the platform.
 Introduction
 In 2006, Amazon Web Services (AWS) began oﬀering IT infrastructure services to businesses as web 
-services—now commonly known as cloud computing. One of the key beneﬁts of cloud computing...
+services—now comm...
 
-[Chunk 3] Overview of Amazon Web Services AWS Whitepaper
-Conclusion
-AWS provides building blocks that you can assemble quickly to support virtually any workload. 
-With AWS, you’ll ﬁnd a complete set of highly available services that are designed to work together 
-to build sophisticated scalable applications.
-You have access to highly durable storage, low-cost compute, high-performance databases, 
-management tools, and more. All this is available without up-front cost, and you pay for only what 
-you use. These services help organizations move faster, lower IT costs, and scale. AWS is trusted by 
-the largest enterprises and the hottest start-ups to power a wide variety of workloads, including 
-web and mobile applications, game development, data processing and warehousing, storage, 
-archive, and many others.
-144...
+[Chunk 3 | Score: -0.3040] Page 10
+
+[Chunk 3 | Score: -0.3040198087692261] Page 10
+From data warehousing to deployment tools, directories to content delivery, over 200 AWS services 
+are available.
+New services can be provisioned quickly, without the upfront ﬁxed expense. This allows enterprises, 
+start-ups, small and medium-sized businesses, and customers in the public sector to access the 
+building blocks they need to respond qu...
 
 --- LLM Response ---
-# Main AWS Services and Their Key Features
+Based solely on the provided context, the document does **not** list specific AWS service names or detailed features. It only describes the **categories of services** and **general benefits** of the AWS platform. Here is the accurate summary derived from the context:
 
-Based on the document, Amazon Web Services (AWS) offers a comprehensive set of cloud services organized into major categories. The document specifically identifies 22 primary service categories that cover AWS's extensive offerings:
+### Main AWS Service Categories Mentioned:
+1. **Compute**  
+2. **Storage**  
+3. **Databases**  
+4. **Analytics**  
+5. **Networking**  
+6. **Mobile**  
+7. **Developer Tools**  
+8. **Management Tools**  
+9. **IoT (Internet of Things)**  
+10. **Security**  
+11. **Enterprise Applications**  
 
-## Main Service Categories
+### Key Features Highlighted:
+- **Over 200 AWS services** are available across these categories.  
+- **On-demand, pay-as-you-go pricing** (no upfront fixed costs).  
+- **Services can be provisioned quickly** (in seconds).  
+- **Designed for flexibility**: Enables businesses to "respond quickly to changing business requirements."  
+- **Broad scope**: Covers "data warehousing to deployment tools, directories to content delivery."  
 
-1. **Compute** - Services for processing workloads, such as EC2 (Elastic Compute Cloud)
-2. **Storage** - Options for data storage, including S3 (Simple Storage Service) 
-3. **Databases** - Database management services like RDS (Relational Database Service)
-4. **Analytics** - Data analysis and processing capabilities
-5. **Networking and content delivery** - Services for connecting resources and delivering content
-6. **IoT** - Internet of Things services for connecting devices
-7. **Machine Learning (ML) and Artificial Intelligence (AI)** - Services for building AI/ML models
-8. **Security** - Security and compliance services
-9. **Business applications** - Enterprise software solutions
-10. **Cloud Financial Management** - Tools for cost management and budgeting
-11. **Container services** - Solutions like ECS (ECS)
-12. **Developer tools** - Tools for software development
+### Critical Clarification:
+- The context **does not name specific services** (e.g., EC2, S3, RDS) or describe individual features. It only categorizes services and emphasizes the platform's **scalability, cost-efficiency, and rapid deployment**.  
+- The phrase "building blocks they need to respond quickly to changing business requirements" underscores the core value proposition but does not detail service functionalities.  
 
-## Key Features of AWS Services
-
-According to the whitepaper, these services offer several important features:
-
-- **On-demand availability**: Services are available whenever needed
-- **Rapid provisioning**: "New services can be provisioned quickly, without the upfront fixed expense"
-- **Pay-as-you-go pricing**: "You pay for only what you use"
-- **Scalability**: Services can grow or shrink based on demand
-- **High availability**: Services designed to be reliable and fault-tolerant
-- **Durability**: High-level data storage with reliability guarantees
-- **Low-cost compute**: Efficient use of computing resources
-- **Enterprise-grade solutions**: Options for "the largest enterprises and the hottest start-ups"
-
-The whitepaper emphasizes that AWS provides "building blocks that you can assemble quickly to support virtually any workload" while offering "highly durable storage, low-cost compute, high-performance databases, management tools, and more" all without up-front costs.
-
-AWS services are designed to work together to build sophisticated applications, allowing organizations to "move faster, lower IT costs, and scale" while addressing a wide variety of use cases from "web and mobile applications, game development, data processing and warehousing, storage, archive, and many others."
+**Answer**: The document identifies 11 broad service categories (compute, storage, databases, analytics, networking, mobile, developer tools, management tools, IoT, security, enterprise applications) and highlights that over 200 services exist across these categories. Key features include **on-demand availability, pay-as-you-go pricing, rapid provisioning (in seconds), and no upfront fixed costs**. No specific service names or detailed features are provided in the excerpt.
+============================================================
